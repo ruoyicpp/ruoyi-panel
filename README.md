@@ -79,5 +79,5 @@ go build -o ruoyicpp-agent .
 
 ## 许可证
 
-- 面板二进制：专有软件，需授权使用
+- 面板二进制：专有软件，免费下载使用
 - `ruoyicpp-agent/`：MIT License
