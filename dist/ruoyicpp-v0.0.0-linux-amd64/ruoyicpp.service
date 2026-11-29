@@ -5,7 +5,7 @@ After=network.target
 [Service]
 Type=simple
 WorkingDirectory=/opt/ruoyicpp
-ExecStart=/opt/ruoyicpp/ruoyicpp /opt/ruoyicpp/config.json /opt/ruoyicpp/ruoyicpp.db
+ExecStart=/opt/ruoyicpp/ruoyicpp -c /opt/ruoyicpp/config.json -d /opt/ruoyicpp/ruoyicpp.db
 Restart=on-failure
 RestartSec=3
 
