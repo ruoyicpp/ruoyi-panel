@@ -26,6 +26,15 @@ cd ruoyicpp-vX.Y.Z-linux-amd64
 
 详细使用说明见 `dist/ruoyicpp-v0.0.0-linux-amd64/README.md`。
 
+## 在线演示
+
+| 入口 | 地址 |
+|---|---|
+| PC 桌面端 | http://111.170.49.200:7800 |
+| 移动端 | http://111.170.49.200:60000 |
+
+> 演示环境仅供体验，数据可能随时重置，请勿存放重要信息。
+
 ## Agent 开源仓库
 
 Go Agent 源码与文档位于 `ruoyicpp-agent/` 目录，也可独立克隆使用：
