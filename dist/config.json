@@ -1,0 +1,34 @@
+{
+    "listeners": [
+        {
+            "address": "0.0.0.0",
+            "port": 7800,
+            "https": false
+        }
+    ],
+    "app": {
+        "threads_num": 4,
+        "document_root": "web/dist",
+        "upload_path": "uploads",
+        "max_connection_num": 10000,
+        "client_max_body_size": "64M",
+        "log_level": "INFO"
+    },
+    "db_clients": [],
+    "nginx_embedded": {
+        "enabled": false,
+        "prefix": "./resources/nginx",
+        "conf_file": "conf/nginx.conf",
+        "auto_restart": true,
+        "auto_reload_on_change": true
+    },
+    "plugins": [
+        {
+            "name": "drogon::plugin::GlobalFilters",
+            "dependencies": [],
+            "config": {
+                "filters": ["SecurityFilter"]
+            }
+        }
+    ]
+}
