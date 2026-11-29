@@ -1,0 +1,13 @@
+{
+  "listeners": [
+    {
+      "address": "0.0.0.0",
+      "port": 7800
+    }
+  ],
+  "db_path": "/www/wwwroot/ruoyi/bt/ruoyicpp.db",
+  "log_path": "/www/wwwroot/ruoyi/bt/logs/",
+  "threads": 4,
+  "max_connections": 1000,
+  "session_timeout": 86400
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=ruoyicpp - lightweight linux server panel
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ruoyicpp
+ExecStart=/opt/ruoyicpp/ruoyicpp /opt/ruoyicpp/config.json /opt/ruoyicpp/ruoyicpp.db
+Restart=on-failure
+RestartSec=3
+
+# 需要 root 才能管 nginx/iptables/systemd/docker
+User=root
+Group=root
+
+# 最小加固（别开 ProtectSystem，面板要能写全机文件）
+NoNewPrivileges=false
+ProtectKernelTunables=false
+
+[Install]
+WantedBy=multi-user.target
