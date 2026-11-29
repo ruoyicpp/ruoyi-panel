@@ -90,6 +90,41 @@ curl -sL http://<面板>:7800/agent.py | \
 
 面板「运维工具 → 面板备份」支持配置备份；「部署」支持应用版本回滚。
 
+## 移动端前端
+
+面板已内嵌移动端 SPA，无需单独部署：`http://<面板>:7800/m/`
+（自动 301 补尾斜杠）。
+
+如需把移动端构建产物作为**静态站**部署到独立端口/域名：
+它是 hash 路由（无需伪静态），但 `/api/`、`/ws/` 必须反代到面板后端：
+
+```nginx
+location /api/ {
+    proxy_pass http://127.0.0.1:7800;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 64m;
+    proxy_read_timeout 300s;
+}
+
+location /ws/ {
+    proxy_pass http://127.0.0.1:7800;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_read_timeout 3600s;
+}
+
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
+
 ## 安全清单
 
 - 首次登录后立即改默认密码、开启 TOTP 两步验证

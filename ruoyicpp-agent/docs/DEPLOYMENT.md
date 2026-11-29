@@ -93,6 +93,42 @@ Managed nodes need **no inbound ports** — the agent dials out.
 Panel backup/restore is available under **Ops Tools → Panel Backup**;
 app-level rollback under **Deploy**.
 
+## Mobile frontend
+
+The panel embeds the mobile SPA — no separate deployment needed:
+`http://<panel>:7800/m/` (auto-redirects to trailing slash).
+
+If you serve the mobile build as a **static site** on a separate port or
+domain, it uses hash routing (no pseudo-static needed), but `/api/` and
+`/ws/` must be reverse-proxied to the panel backend:
+
+```nginx
+location /api/ {
+    proxy_pass http://127.0.0.1:7800;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 64m;
+    proxy_read_timeout 300s;
+}
+
+location /ws/ {
+    proxy_pass http://127.0.0.1:7800;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_read_timeout 3600s;
+}
+
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
+
 ## Security checklist
 
 - Change the default password and enable TOTP after first login

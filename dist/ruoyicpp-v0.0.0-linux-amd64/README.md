@@ -125,6 +125,45 @@ curl -sL http://面板IP:7800/agent.py | \
   `ruoyicpp.db` 同目录（或启动时设 `RUOYICPP_DB_KEY=<原密钥>`）。
   缺 key 的加密库数据无法恢复。
 
+**Q: 移动端静态站点（独立端口/域名）怎么反代 API？**
+
+移动端是 hash 路由的纯静态 SPA，页面不需要伪静态；但 `/api/`、`/ws/`
+必须反代到面板后端，否则登录和数据请求全部失败。在该站点的
+nginx 伪静态/重写配置中加入：
+
+```nginx
+# API 反代到面板后端（按实际后端地址调整）
+location /api/ {
+    proxy_pass http://127.0.0.1:7800;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 64m;
+    proxy_read_timeout 300s;
+}
+
+# WebSocket（节点实时通道等）
+location /ws/ {
+    proxy_pass http://127.0.0.1:7800;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_read_timeout 3600s;
+}
+
+# 兜底：直接访问 /install /login 等路径时回 index.html
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
+
+> 也可以不部署静态站：面板本身内嵌移动端，直接访问
+> `http://面板IP:7800/m/` 即可（会自动 301 补尾斜杠）。
+
 ## 十、技术支持
 
 - 发布仓库：https://github.com/ruoyicpp/ruoyi-panel
