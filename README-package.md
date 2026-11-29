@@ -59,8 +59,8 @@ systemctl status ruoyicpp
 | `app.threads_num` | 工作线程数（默认 4） |
 | `app.log_terminal` | 终端日志开关（面板内也可改） |
 
-数据库文件 `ruoyicpp.db` 与 `license.lic` 与二进制同目录，
-备份/迁移时三者一起带走。
+数据库文件 `ruoyicpp.db`、密钥 `ruoyicpp.db.key` 与 `license.lic`
+与二进制同目录，备份/迁移时三者一起带走（缺 `.key` 则数据库无法打开）。
 
 ## 五、节点 Agent（被管主机接入）
 
@@ -103,7 +103,30 @@ curl -sL http://面板IP:7800/agent.py | \
 - 定期查看「安全 → 主机威胁巡检」结果
 - 生产环境用 HTTPS（面板支持证书管理/自动续签）
 
-## 九、技术支持
+## 九、常见问题
 
-- Agent 开源仓库：https://github.com/`<org>`/ruoyicpp-agent
+**Q: 启动报 `[db] 密钥错误或库为明文 ... file is not a database`？**
+
+数据库为 SQLCipher 整库加密，密钥优先级：`RUOYICPP_DB_KEY` 环境变量 >
+`ruoyicpp.db.key` 文件 > 自动生成。`ruoyicpp.db` 与 `ruoyicpp.db.key`
+必须配套，单独拷贝其一会导致此错误。
+
+- **新环境/不需要旧数据**：备份后删除重建即可（面板自动生成新密钥）：
+
+  ```bash
+  cd /opt/ruoyicpp   # 或实际部署目录
+  mv ruoyicpp.db ruoyicpp.db.bak 2>/dev/null
+  mv ruoyicpp.db.key ruoyicpp.db.key.bak 2>/dev/null
+  rm -f ruoyicpp.db-wal ruoyicpp.db-shm
+  ./ruoyicpp
+  ```
+
+- **需要保留旧数据**：把原机器上配套的 `ruoyicpp.db.key` 一并拷贝到
+  `ruoyicpp.db` 同目录（或启动时设 `RUOYICPP_DB_KEY=<原密钥>`）。
+  缺 key 的加密库数据无法恢复。
+
+## 十、技术支持
+
+- 发布仓库：https://github.com/ruoyicpp/ruoyi-panel
+- Agent 开源仓库：`ruoyi-panel/ruoyicpp-agent/` 目录
 - 文档与反馈：见随包文档 / 官网
