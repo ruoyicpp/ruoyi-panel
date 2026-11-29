@@ -38,11 +38,30 @@ go build -o ruoyicpp-agent .
 
 ## 技术栈
 
-| 组件 | 技术 |
-|---|---|
-| 面板后端（闭源） | C++17、Drogon、SQLite/SQLCipher、内嵌 nginx |
-| Agent（开源） | Go 1.21+，零第三方依赖，WebSocket + JSON |
-| Web 前端 | Vue 3 + Vite + Element Plus（桌面端 + 移动端） |
+### 面板后端（闭源，仅分发二进制）
+
+- **语言/框架**：C++17、Drogon Web 框架、trantor 事件循环
+- **数据库**：SQLite / SQLCipher（加密存储）
+- **集成**：内嵌 nginx、OpenSSL / libcurl、systemd / iptables / Docker、mailio 邮件
+- **Rust FFI 静态库**：notify（FIM inotify）、rathole（内网穿透）、ACME（证书签发）、procfs/sysinfo、regex / yaml / croner / bollard / reqwest
+- **部署形态**：单文件静态编译二进制，前端资源内嵌
+
+### Agent（开源，`ruoyicpp-agent/`）
+
+- **语言**：Go 1.21+，零第三方依赖
+- **协议**：WebSocket（wss）+ JSON 消息，详见 `ruoyicpp-agent/docs/PROTOCOL.md`
+- **能力**：系统信息采集、进程/服务管理、文件操作、命令执行、Docker、证书部署、FIM 扫描、PTY 终端
+- **部署**：systemd 常驻服务，支持 linux/amd64、linux/arm64、windows/amd64
+
+### Python Agent（备选，`agent.py`）
+
+- Python 3 标准库实现，HTTP 轮询模式，无需编译
+
+### Web 前端（内嵌于面板二进制）
+
+- **框架**：Vue 3 + Vite + vue-router
+- **UI**：Element Plus（桌面端 `web/` 与移动端 `web-mobile/` 共用）
+- **终端**：xterm.js
 
 ## 许可证
 
