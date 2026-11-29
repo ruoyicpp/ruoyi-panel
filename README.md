@@ -52,7 +52,24 @@ go build -o ruoyicpp-agent .
 - **语言/框架**：C++17、Drogon Web 框架、trantor 事件循环
 - **数据库**：SQLite / SQLCipher（加密存储）
 - **集成**：内嵌 nginx、OpenSSL / libcurl、systemd / iptables / Docker、mailio 邮件
-- **Rust FFI 静态库**：notify（FIM inotify）、rathole（内网穿透）、ACME（证书签发）、procfs/sysinfo、regex / yaml / croner / bollard / reqwest
+- **Rust FFI 静态库**（`need/rust/` 预编译 `.a` + C ABI 头文件，CMake `RUOYICPP_USE_RUST_LIBS` 开关控制，缺失时回退原生实现）：
+
+  | 库 | 用途 |
+  |---|---|
+  | `libnotify.a` | 文件完整性监控（FIM），inotify 封装 |
+  | `librathole.a` | 内网穿透隧道（反向代理/端口映射） |
+  | `libinstant_acme.a` | ACME 协议自动申请/续期 SSL 证书 |
+  | `libprocfs.a` | `/proc` 进程与系统信息采集 |
+  | `libsysinfo.a` | CPU / 内存 / 磁盘等系统状态 |
+  | `libbollard.a` | Docker Engine API 客户端（容器/镜像/Compose） |
+  | `libreqwest.a` | HTTP/HTTPS 客户端（API 调用、下载） |
+  | `libgix.a`（gitoxide） | Git 仓库操作 |
+  | `libregex.a` | 正则引擎（WAF 规则、输入校验） |
+  | `libserde_yaml.a` | YAML 配置解析 |
+  | `libcroner.a` | cron 表达式解析与调度计算 |
+  | `libtar.a` | tar 归档读写（备份/恢复） |
+  | `libzstd.a` | zstd 压缩/解压 |
+  | rustls（reqwest 内嵌） | TLS 加密传输 |
 - **部署形态**：单文件静态编译二进制，前端资源内嵌
 
 ### Agent（开源，`ruoyicpp-agent/`）
