@@ -72,6 +72,11 @@ go build -o ruoyicpp-agent .
 - **UI**：Element Plus（桌面端 `web/` 与移动端 `web-mobile/` 共用）
 - **终端**：xterm.js
 
+## 联系方式
+
+- 邮箱：ruoyicpp@outlook.com
+- 官网：https://www.nulk.cn
+
 ## 许可证
 
 - 面板二进制：专有软件，需授权使用
